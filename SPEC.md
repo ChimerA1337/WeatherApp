@@ -29,7 +29,7 @@ Persistence: `@react-native-async-storage/async-storage`. Connectivity: `@react-
 | -- | ----------- | ------ |
 | W-01 | Forecast for requested location; ≥2 screens (search/home + detail) | ✅ implemented |
 | W-02 | Favorites + dedicated quick-access view | ✅ implemented |
-| W-03 | Settings: refresh rate + UI preferences (temperature unit) | ✅ implemented |
+| W-03 | Settings: refresh rate + UI preferences (temperature unit, light/dark/system theme) | ✅ implemented |
 | W-04 | Forecast from open-meteo.com | ✅ implemented |
 | W-05 | Temp + visual condition for each of the next 7 days | ✅ implemented |
 | W-06 | Hourly detail today, daily overview for the rest | ✅ implemented |
@@ -82,6 +82,7 @@ Persistence: `@react-native-async-storage/async-storage`. Connectivity: `@react-
 | — | Cache keyed by coordinates | Same place via name or coords shares one cache entry. |
 | — | `requestId` race guard in reducer | Simple, unit-testable alternative to AbortController for stale responses. |
 | — | Reducer + Context, no external state lib | Zero extra deps; reducer is pure and testable. |
+| — | Theme via context + `useColorScheme`, preference persisted in settings, default "system" | Follows the phone's light/dark setting without native config changes (`userInterfaceStyle: automatic`). |
 
 ## 7. Oral exam map
 

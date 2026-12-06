@@ -52,12 +52,16 @@ export interface AppError {
 
 export type TemperatureUnit = "celsius" | "fahrenheit";
 
+export type ThemePreference = "system" | "light" | "dark";
+
 export interface AppSettings {
   refreshIntervalMinutes: number;
   temperatureUnit: TemperatureUnit;
+  themePreference: ThemePreference;
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
   refreshIntervalMinutes: 30,
   temperatureUnit: "celsius",
+  themePreference: "system",
 };

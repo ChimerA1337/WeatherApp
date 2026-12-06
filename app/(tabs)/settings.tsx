@@ -1,18 +1,48 @@
 import React from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWeather } from "../../src/state/WeatherStore";
-import { colors, radius, spacing } from "../../src/theme";
-import { TemperatureUnit } from "../../src/models/weather";
+import { Theme, useTheme } from "../../src/theme";
+import { TemperatureUnit, ThemePreference } from "../../src/models/weather";
 
 const REFRESH_OPTIONS = [15, 30, 60, 120];
 const UNIT_OPTIONS: TemperatureUnit[] = ["celsius", "fahrenheit"];
+const THEME_OPTIONS: { value: ThemePreference; label: string }[] = [
+  { value: "system", label: "System (follows phone)" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
 
 export default function SettingsScreen() {
+  const theme = useTheme();
+  const styles = createStyles(theme);
+  const insets = useSafeAreaInsets();
   const { settings, updateSettings } = useWeather();
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Settings</Text>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={[styles.content, { paddingTop: insets.top + theme.spacing.lg }]}
+    >
+      <Text style={[styles.title, theme.typography.screenTitle]}>Settings</Text>
+
+      <Text style={styles.sectionTitle}>Appearance</Text>
+      <View style={styles.card}>
+        {THEME_OPTIONS.map((option) => {
+          const active = settings.themePreference === option.value;
+          return (
+            <Pressable
+              key={option.value}
+              style={[styles.optionRow, active && styles.optionRowActive]}
+              onPress={() => void updateSettings({ themePreference: option.value })}
+              accessibilityRole="button"
+            >
+              <Text style={active ? styles.optionTextActive : styles.optionText}>{option.label}</Text>
+              {active ? <Text style={styles.checkmark}>✓</Text> : null}
+            </Pressable>
+          );
+        })}
+      </View>
 
       <Text style={styles.sectionTitle}>Automatic refresh</Text>
       <View style={styles.card}>
@@ -62,62 +92,62 @@ export default function SettingsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    padding: spacing.md,
-    paddingTop: spacing.lg + spacing.md,
-  },
-  title: {
-    color: colors.text,
-    fontSize: 20,
-    fontWeight: "800",
-    marginBottom: spacing.md,
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "700",
-    marginBottom: spacing.sm,
-    marginTop: spacing.sm,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.card,
-    overflow: "hidden",
-  },
-  optionRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm + 4,
-  },
-  optionRowActive: {
-    backgroundColor: colors.surfaceAlt,
-  },
-  optionText: {
-    color: colors.text,
-    fontSize: 15,
-  },
-  optionTextActive: {
-    color: colors.accent,
-    fontSize: 15,
-    fontWeight: "700",
-  },
-  checkmark: {
-    color: colors.accent,
-    fontWeight: "800",
-  },
-  note: {
-    color: colors.textMuted,
-    fontSize: 12,
-    marginTop: spacing.lg,
-    lineHeight: 18,
-  },
-});
+function createStyles(theme: Theme) {
+  const { colors, radius, spacing } = theme;
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    content: {
+      padding: spacing.md,
+    },
+    title: {
+      color: colors.text,
+      marginBottom: spacing.md,
+    },
+    sectionTitle: {
+      color: colors.text,
+      fontSize: 15,
+      fontWeight: "700",
+      marginBottom: spacing.sm,
+      marginTop: spacing.sm,
+    },
+    card: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.card,
+      overflow: "hidden",
+    },
+    optionRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm + 4,
+    },
+    optionRowActive: {
+      backgroundColor: colors.surfaceAlt,
+    },
+    optionText: {
+      color: colors.text,
+      fontSize: 15,
+    },
+    optionTextActive: {
+      color: colors.accent,
+      fontSize: 15,
+      fontWeight: "700",
+    },
+    checkmark: {
+      color: colors.accent,
+      fontWeight: "800",
+    },
+    note: {
+      color: colors.textMuted,
+      fontSize: 12,
+      marginTop: spacing.lg,
+      lineHeight: 18,
+    },
+  });
+}

@@ -1,17 +1,19 @@
 import React from "react";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { WeatherProvider } from "../src/state/WeatherStore";
-import { colors } from "../src/theme";
+import { WeatherProvider, useWeather } from "../src/state/WeatherStore";
+import { ThemeProvider, useTheme } from "../src/theme";
 
-export default function RootLayout() {
+function ThemedApp() {
+  const { settings } = useWeather();
+  const theme = useTheme();
   return (
-    <WeatherProvider>
-      <StatusBar style="light" />
+    <ThemeProvider preference={settings.themePreference}>
+      <StatusBar style="auto" />
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: colors.background },
+          contentStyle: { backgroundColor: theme.colors.background },
         }}
       >
         <Stack.Screen name="(tabs)" />
@@ -20,11 +22,19 @@ export default function RootLayout() {
           options={{
             headerShown: true,
             title: "Day details",
-            headerStyle: { backgroundColor: colors.surface },
-            headerTintColor: colors.text,
+            headerStyle: { backgroundColor: theme.colors.surface },
+            headerTintColor: theme.colors.text,
           }}
         />
       </Stack>
+    </ThemeProvider>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <WeatherProvider>
+      <ThemedApp />
     </WeatherProvider>
   );
 }

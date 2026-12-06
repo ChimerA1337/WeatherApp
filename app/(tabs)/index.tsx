@@ -16,12 +16,14 @@ import { useWeather } from "../../src/state/WeatherStore";
 import { DayCard } from "../../src/components/DayCard";
 import { EmptyView, ErrorBanner, ErrorView, LoadingView } from "../../src/components/StatusViews";
 import { WeatherIcon } from "../../src/components/WeatherIcon";
-import { colors, radius, shadow, spacing, typography } from "../../src/theme";
+import { Theme, useTheme } from "../../src/theme";
 import { formatHour, formatTemperature, isValidLatitude, isValidLongitude } from "../../src/utils/format";
 import { describeWeatherCode } from "../../src/utils/weatherCode";
 
 export default function SearchScreen() {
   const router = useRouter();
+  const theme = useTheme();
+  const styles = createStyles(theme);
   const { state, settings, search, searchCoordinates, refresh, lastPlace, isFavorite, toggleFavorite } =
     useWeather();
   const { width } = useWindowDimensions();
@@ -54,9 +56,9 @@ export default function SearchScreen() {
   const condition = forecast ? describeWeatherCode(forecast.current.weatherCode) : null;
 
   const topBar = (
-    <View style={[styles.topBar, { paddingTop: insets.top + spacing.sm }]}>
+    <View style={[styles.topBar, { paddingTop: insets.top + theme.spacing.sm }]}>
       <View style={styles.titleRow}>
-        <Text style={[styles.appTitle, typography.appTitle]}>Weather</Text>
+        <Text style={[styles.appTitle, theme.typography.appTitle]}>Weather</Text>
         <View style={styles.segmented}>
           <Pressable
             style={[styles.segment, mode === "place" && styles.segmentActive]}
@@ -78,7 +80,7 @@ export default function SearchScreen() {
           <TextInput
             style={styles.input}
             placeholder="Search for a city…"
-            placeholderTextColor={colors.textMuted}
+            placeholderTextColor={theme.colors.textMuted}
             value={place}
             onChangeText={setPlace}
             onSubmitEditing={onSearchPlace}
@@ -95,7 +97,7 @@ export default function SearchScreen() {
             <TextInput
               style={[styles.input, styles.coordInput]}
               placeholder="Latitude"
-              placeholderTextColor={colors.textMuted}
+              placeholderTextColor={theme.colors.textMuted}
               value={lat}
               onChangeText={setLat}
               keyboardType="numeric"
@@ -103,7 +105,7 @@ export default function SearchScreen() {
             <TextInput
               style={[styles.input, styles.coordInput]}
               placeholder="Longitude"
-              placeholderTextColor={colors.textMuted}
+              placeholderTextColor={theme.colors.textMuted}
               value={lon}
               onChangeText={setLon}
               keyboardType="numeric"
@@ -125,7 +127,7 @@ export default function SearchScreen() {
       {error ? <ErrorBanner message={error.message} /> : null}
 
       {forecast && condition ? (
-        <View style={[styles.currentCard, shadow, isLandscape && styles.currentCardLandscape]}>
+        <View style={[styles.currentCard, theme.shadow, isLandscape && styles.currentCardLandscape]}>
           <View style={styles.currentMain}>
             <Text style={styles.placeName} numberOfLines={1}>
               {forecast.placeName}
@@ -152,7 +154,7 @@ export default function SearchScreen() {
               <Ionicons
                 name={isFavorite(lastPlace.placeId) ? "heart" : "heart-outline"}
                 size={26}
-                color={isFavorite(lastPlace.placeId) ? "#ff6b8a" : colors.textMuted}
+                color={isFavorite(lastPlace.placeId) ? "#ff6b8a" : theme.colors.textMuted}
               />
             </Pressable>
           ) : null}
@@ -215,168 +217,164 @@ export default function SearchScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  topBar: {
-    backgroundColor: colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.sm,
-  },
-  titleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: spacing.sm,
-  },
-  appTitle: {
-    color: colors.text,
-  },
-  listContent: {
-    padding: spacing.md,
-    paddingBottom: spacing.lg,
-  },
-  searchRow: {
-    flexDirection: "row",
-    gap: spacing.sm,
-    marginBottom: spacing.sm,
-  },
-  segmented: {
-    flexDirection: "row",
-    backgroundColor: colors.surface,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    overflow: "hidden",
-  },
-  segment: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  segmentActive: {
-    backgroundColor: colors.accent,
-  },
-  segmentText: {
-    color: colors.textMuted,
-    fontWeight: "600",
-  },
-  segmentTextActive: {
-    color: "#06121f",
-    fontWeight: "700",
-  },
-  input: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.card,
-    color: colors.text,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm + 2,
-    fontSize: 15,
-  },
-  coordInput: {
-    flex: 0.8,
-  },
-  goButton: {
-    backgroundColor: colors.accent,
-    borderRadius: radius.card,
-    paddingHorizontal: spacing.md,
-    justifyContent: "center",
-  },
-  goButtonText: {
-    color: "#06121f",
-    fontWeight: "700",
-  },
-  coordError: {
-    color: colors.danger,
-    fontSize: 13,
-    marginBottom: spacing.sm,
-  },
-  currentCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: colors.surfaceAlt,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.card,
-    padding: spacing.md,
-    marginTop: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  currentCardLandscape: {
-    alignSelf: "flex-start",
-    minWidth: 320,
-  },
-  currentMain: {
-    flex: 1,
-    gap: 2,
-  },
-  placeName: {
-    color: colors.text,
-    fontSize: 17,
-    fontWeight: "700",
-  },
-  currentTemp: {
-    color: colors.text,
-    fontSize: 44,
-    fontWeight: "800",
-  },
-  currentCondition: {
-    color: colors.textMuted,
-    fontSize: 14,
-  },
-  fetchedAt: {
-    color: colors.textMuted,
-    fontSize: 12,
-    marginTop: 2,
-  },
-  hourlySection: {
-    marginBottom: spacing.md,
-  },
-  sectionTitle: {
-    color: colors.text,
-    fontSize: 15,
-    fontWeight: "700",
-    marginBottom: spacing.sm,
-  },
-  hourCell: {
-    alignItems: "center",
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.card,
-    paddingHorizontal: spacing.sm + 2,
-    paddingVertical: spacing.sm,
-    marginRight: spacing.sm,
-    gap: 2,
-  },
-  hourTime: {
-    color: colors.textMuted,
-    fontSize: 12,
-  },
-  hourTemp: {
-    color: colors.text,
-    fontSize: 14,
-    fontWeight: "700",
-  },
-  hourPrecip: {
-    color: colors.textMuted,
-    fontSize: 11,
-  },
-  hint: {
-    color: colors.textMuted,
-    fontSize: 14,
-    textAlign: "center",
-    padding: spacing.lg,
-  },
-  favButton: {
-    padding: spacing.xs,
-    marginLeft: spacing.sm,
-    backgroundColor: "transparent",
-  },
-});
+function createStyles(theme: Theme) {
+  const { colors, radius, spacing, typography } = theme;
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    topBar: {
+      backgroundColor: colors.surface,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.border,
+      paddingHorizontal: spacing.md,
+      paddingBottom: spacing.sm,
+    },
+    titleRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginBottom: spacing.sm,
+    },
+    appTitle: {
+      color: colors.text,
+    },
+    listContent: {
+      padding: spacing.md,
+      paddingBottom: spacing.lg,
+    },
+    searchRow: {
+      flexDirection: "row",
+      gap: spacing.sm,
+      marginBottom: spacing.sm,
+    },
+    segmented: {
+      flexDirection: "row",
+      backgroundColor: colors.background,
+      borderRadius: radius.pill,
+      borderWidth: 1,
+      borderColor: colors.border,
+      overflow: "hidden",
+    },
+    segment: {
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+    },
+    segmentActive: {
+      backgroundColor: colors.accent,
+    },
+    segmentText: {
+      color: colors.textMuted,
+      fontWeight: "600",
+    },
+    segmentTextActive: {
+      color: "#ffffff",
+      fontWeight: "700",
+    },
+    input: {
+      flex: 1,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.card,
+      color: colors.text,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm + 2,
+      fontSize: 15,
+    },
+    coordInput: {
+      flex: 0.8,
+    },
+    goButton: {
+      backgroundColor: colors.accent,
+      borderRadius: radius.card,
+      paddingHorizontal: spacing.md,
+      justifyContent: "center",
+    },
+    goButtonText: {
+      color: "#ffffff",
+      fontWeight: "700",
+    },
+    coordError: {
+      color: colors.danger,
+      fontSize: 13,
+      marginBottom: spacing.sm,
+    },
+    currentCard: {
+      flexDirection: "row",
+      alignItems: "center",
+      backgroundColor: colors.surfaceAlt,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.card,
+      padding: spacing.md,
+      marginTop: spacing.sm,
+      marginBottom: spacing.md,
+    },
+    currentCardLandscape: {
+      alignSelf: "flex-start",
+      minWidth: 320,
+    },
+    currentMain: {
+      flex: 1,
+      gap: 2,
+    },
+    placeName: {
+      color: colors.text,
+      fontSize: 17,
+      fontWeight: "700",
+    },
+    currentTemp: {
+      color: colors.text,
+      fontSize: 44,
+      fontWeight: "800",
+    },
+    currentCondition: {
+      color: colors.textMuted,
+      fontSize: 14,
+    },
+    fetchedAt: {
+      color: colors.textMuted,
+      fontSize: 12,
+      marginTop: 2,
+    },
+    hourlySection: {
+      marginBottom: spacing.md,
+    },
+    sectionTitle: {
+      color: colors.text,
+      ...typography.sectionTitle,
+      marginBottom: spacing.sm,
+    },
+    hourCell: {
+      alignItems: "center",
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.card,
+      paddingHorizontal: spacing.sm + 2,
+      paddingVertical: spacing.sm,
+      marginRight: spacing.sm,
+      gap: 2,
+    },
+    hourTime: {
+      color: colors.textMuted,
+      fontSize: 12,
+    },
+    hourTemp: {
+      color: colors.text,
+      fontSize: 14,
+      fontWeight: "700",
+    },
+    hourPrecip: {
+      color: colors.textMuted,
+      fontSize: 11,
+    },
+    favButton: {
+      padding: spacing.xs,
+      marginLeft: spacing.sm,
+      backgroundColor: "transparent",
+    },
+  });
+}

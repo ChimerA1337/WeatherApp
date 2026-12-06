@@ -4,7 +4,7 @@
     "slug": "weatherapp",
     "version": "1.0.0",
     "scheme": "weatherapp",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "automatic",
     "splash": {
       "resizeMode": "contain",
       "backgroundColor": "#0b1220"
