@@ -1,8 +1,7 @@
 node_modules/
 .expo/
+.expo/types/
 dist/
-web-build/
 *.log
 .DS_Store
-.expo/types/
 expo-env.d.ts

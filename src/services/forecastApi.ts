@@ -21,7 +21,7 @@ export async function fetchForecast(
   const raw = await fetchJson(`${FORECAST_URL}?${params.toString()}`);
   try {
     return ForecastParser.parse(raw, placeName);
-  } catch (error) {
+  } catch {
     throw new ApiError("parse", "The forecast data could not be understood.");
   }
 }

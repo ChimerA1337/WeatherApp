@@ -17,21 +17,27 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: "Search",
-          tabBarIcon: ({ color, size }) => <Ionicons name="search" color={(color ?? colors.textMuted) as string} size={size} />,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="search" color={(color ?? colors.textMuted) as string} size={size} />
+          ),
         }}
       />
       <Tabs.Screen
         name="favorites"
         options={{
           title: "Favorites",
-          tabBarIcon: ({ color, size }) => <Ionicons name="heart" color={(color ?? colors.textMuted) as string} size={size} />,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="heart" color={(color ?? colors.textMuted) as string} size={size} />
+          ),
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
           title: "Settings",
-          tabBarIcon: ({ color, size }) => <Ionicons name="settings" color={(color ?? colors.textMuted) as string} size={size} />,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="settings" color={(color ?? colors.textMuted) as string} size={size} />
+          ),
         }}
       />
     </Tabs>

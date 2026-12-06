@@ -13,7 +13,7 @@ export async function searchPlaces(query: string): Promise<GeoResult[]> {
   let results: GeoResult[];
   try {
     results = GeocodeParser.parse(raw);
-  } catch (error) {
+  } catch {
     throw new ApiError("parse", "The place search result could not be understood.");
   }
   if (results.length === 0) {

@@ -25,7 +25,9 @@ export default function SettingsScreen() {
               onPress={() => void updateSettings({ refreshIntervalMinutes: minutes })}
               accessibilityRole="button"
             >
-              <Text style={active ? styles.optionTextActive : styles.optionText}>Every {minutes} minutes</Text>
+              <Text style={active ? styles.optionTextActive : styles.optionText}>
+                Every {minutes} minutes
+              </Text>
               {active ? <Text style={styles.checkmark}>✓</Text> : null}
             </Pressable>
           );
@@ -53,8 +55,8 @@ export default function SettingsScreen() {
       </View>
 
       <Text style={styles.note}>
-        Data source: open-meteo.com · Places: geocode.maps.co · Last forecast is cached locally and shown when you
-        are offline.
+        Data source: open-meteo.com · Places: geocode.maps.co · The last forecast is cached locally and shown when
+        you are offline.
       </Text>
     </ScrollView>
   );

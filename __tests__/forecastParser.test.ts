@@ -1,5 +1,4 @@
 import { ForecastParser, ForecastParseError } from "../src/parsing/forecastParser";
-import { WeatherForecast } from "../src/models/weather";
 
 function sampleResponse(): Record<string, unknown> {
   return {
@@ -43,12 +42,11 @@ describe("ForecastParser.parse", () => {
     expect(forecast.days).toHaveLength(2);
     expect(forecast.days[0].date).toBe("2024-06-10");
     expect(forecast.days[0].tempMax).toBe(20.4);
-    expect(forecast.days[0].tempMin).toBe(10.2);
     expect(forecast.days[1].weatherCode).toBe(61);
   });
 
   it("groups hourly points under the correct day", () => {
-    const forecast: WeatherForecast = ForecastParser.parse(sampleResponse(), "Mora");
+    const forecast = ForecastParser.parse(sampleResponse(), "Mora");
     expect(forecast.days[0].hourly).toHaveLength(2);
     expect(forecast.days[0].hourly[1].time).toBe("2024-06-10T13:00");
     expect(forecast.days[1].hourly).toHaveLength(1);

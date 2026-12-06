@@ -21,7 +21,11 @@ export async function fetchJson(url: string, timeoutMs = 10000): Promise<unknown
       headers: { Accept: "application/json" },
     });
     if (!response.ok) {
-      throw new ApiError("server", `The weather service answered with HTTP ${response.status}.`, response.status);
+      throw new ApiError(
+        "server",
+        `The weather service answered with HTTP ${response.status}.`,
+        response.status,
+      );
     }
     return await response.json();
   } catch (error) {

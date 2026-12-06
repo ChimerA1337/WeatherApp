@@ -10,7 +10,11 @@ interface WeatherIconProps {
 export function WeatherIcon({ code, size = 28 }: WeatherIconProps) {
   const condition = describeWeatherCode(code);
   return (
-    <Text style={[styles.icon, { fontSize: size }]} accessibilityLabel={condition.label} accessibilityRole="image">
+    <Text
+      style={[styles.icon, { fontSize: size }]}
+      accessibilityLabel={condition.label}
+      accessibilityRole="image"
+    >
       {condition.icon}
     </Text>
   );

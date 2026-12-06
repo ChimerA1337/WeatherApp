@@ -158,32 +158,29 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
   }, [loadForecastFor, lastPlace]);
 
   useEffect(() => {
-    if (!lastQueryRef.current) return;
+    if (!lastPlace) return;
     const intervalMs = settings.refreshIntervalMinutes * 60 * 1000;
     const timer = setInterval(() => {
       void refresh();
     }, intervalMs);
     return () => clearInterval(timer);
-  }, [settings.refreshIntervalMinutes, refresh]);
+  }, [settings.refreshIntervalMinutes, refresh, lastPlace]);
 
   const isFavorite = useCallback(
     (placeId: string) => favorites.some((fav) => fav.placeId === placeId),
     [favorites],
   );
 
-  const toggleFavorite = useCallback(
-    async (place: GeoResult) => {
-      setFavorites((current) => {
-        const exists = current.some((fav) => fav.placeId === place.placeId);
-        const next = exists
-          ? current.filter((fav) => fav.placeId !== place.placeId)
-          : [...current, place];
-        void saveFavorites(next);
-        return next;
-      });
-    },
-    [],
-  );
+  const toggleFavorite = useCallback(async (place: GeoResult) => {
+    setFavorites((current) => {
+      const exists = current.some((fav) => fav.placeId === place.placeId);
+      const next = exists
+        ? current.filter((fav) => fav.placeId !== place.placeId)
+        : [...current, place];
+      void saveFavorites(next);
+      return next;
+    });
+  }, []);
 
   const updateSettings = useCallback(async (patch: Partial<AppSettings>) => {
     setSettings((current) => {
@@ -212,7 +209,19 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
       updateSettings,
       findDay,
     }),
-    [state, settings, favorites, lastPlace, isFavorite, search, searchCoordinates, refresh, toggleFavorite, updateSettings, findDay],
+    [
+      state,
+      settings,
+      favorites,
+      lastPlace,
+      isFavorite,
+      search,
+      searchCoordinates,
+      refresh,
+      toggleFavorite,
+      updateSettings,
+      findDay,
+    ],
   );
 
   return <WeatherContext.Provider value={value}>{children}</WeatherContext.Provider>;

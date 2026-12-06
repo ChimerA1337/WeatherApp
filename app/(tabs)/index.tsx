@@ -20,7 +20,8 @@ import { describeWeatherCode } from "../../src/utils/weatherCode";
 
 export default function SearchScreen() {
   const router = useRouter();
-  const { state, settings, search, searchCoordinates, refresh, lastPlace, isFavorite, toggleFavorite } = useWeather();
+  const { state, settings, search, searchCoordinates, refresh, lastPlace, isFavorite, toggleFavorite } =
+    useWeather();
   const { width } = useWindowDimensions();
   const isLandscape = width > 500;
 
@@ -121,12 +122,15 @@ export default function SearchScreen() {
             <Text style={styles.placeName} numberOfLines={1}>
               {forecast.placeName}
             </Text>
-            <Text style={styles.currentTemp}>{formatTemperature(forecast.current.temperature, settings.temperatureUnit)}</Text>
+            <Text style={styles.currentTemp}>
+              {formatTemperature(forecast.current.temperature, settings.temperatureUnit)}
+            </Text>
             <Text style={styles.currentCondition}>
               {condition.icon} {condition.label} · Wind {Math.round(forecast.current.windSpeed)} km/h
             </Text>
             <Text style={styles.fetchedAt}>
-              Updated {new Date(forecast.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+              Updated{" "}
+              {new Date(forecast.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
             </Text>
           </View>
           <WeatherIcon code={forecast.current.weatherCode} size={56} />
@@ -151,7 +155,9 @@ export default function SearchScreen() {
               <View key={hour.time} style={styles.hourCell}>
                 <Text style={styles.hourTime}>{formatHour(hour.time)}</Text>
                 <WeatherIcon code={hour.weatherCode} size={20} />
-                <Text style={styles.hourTemp}>{formatTemperature(hour.temperature, settings.temperatureUnit)}</Text>
+                <Text style={styles.hourTemp}>
+                  {formatTemperature(hour.temperature, settings.temperatureUnit)}
+                </Text>
                 <Text style={styles.hourPrecip}>💧{hour.precipitationProbability}%</Text>
               </View>
             ))}

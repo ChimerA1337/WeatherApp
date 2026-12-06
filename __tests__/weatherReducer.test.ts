@@ -62,12 +62,11 @@ describe("weatherReducer", () => {
 
   it("search/failure keeps the cached forecast and surfaces the error", () => {
     const before: WeatherState = { ...initialWeatherState, status: "loading", requestId: 3 };
-    const cached = makeForecast("Cached");
     const next = weatherReducer(before, {
       type: "search/failure",
       requestId: 3,
       error: networkError,
-      cached,
+      cached: makeForecast("Cached"),
     });
     expect(next.status).toBe("error");
     expect(next.error?.kind).toBe("network");
@@ -104,7 +103,12 @@ describe("weatherReducer", () => {
   });
 
   it("ignores a failure from a stale request", () => {
-    const before: WeatherState = { ...initialWeatherState, status: "ready", requestId: 6, forecast: makeForecast() };
+    const before: WeatherState = {
+      ...initialWeatherState,
+      status: "ready",
+      requestId: 6,
+      forecast: makeForecast(),
+    };
     const next = weatherReducer(before, {
       type: "search/failure",
       requestId: 2,

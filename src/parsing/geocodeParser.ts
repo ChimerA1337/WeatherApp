@@ -24,12 +24,10 @@ export class GeocodeParser {
       if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
       const address = isRecord(item.address) ? item.address : {};
       const fallbackName = typeof item.display_name === "string" ? item.display_name : "Unknown place";
-      const name = String(address.city ?? address.town ?? address.village ?? fallbackName);
-      const country = String(address.country ?? "");
       results.push({
         placeId: String(item.place_id ?? `${latitude},${longitude}`),
-        name,
-        country,
+        name: String(address.city ?? address.town ?? address.village ?? fallbackName),
+        country: String(address.country ?? ""),
         latitude,
         longitude,
         displayName: fallbackName,

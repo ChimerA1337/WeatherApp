@@ -89,14 +89,13 @@ export class ForecastParser {
     const hourlyRaw = raw.hourly;
     if (isRecord(hourlyRaw) && Array.isArray(hourlyRaw.time)) {
       const times = hourlyRaw.time as unknown[];
-      const count = times.length;
       const temps = Array.isArray(hourlyRaw.temperature_2m) ? (hourlyRaw.temperature_2m as unknown[]) : [];
       const codes = Array.isArray(hourlyRaw.weather_code) ? (hourlyRaw.weather_code as unknown[]) : [];
       const precips = Array.isArray(hourlyRaw.precipitation_probability)
         ? (hourlyRaw.precipitation_probability as unknown[])
         : [];
       const winds = Array.isArray(hourlyRaw.wind_speed_10m) ? (hourlyRaw.wind_speed_10m as unknown[]) : [];
-      for (let i = 0; i < count; i += 1) {
+      for (let i = 0; i < times.length; i += 1) {
         const time = String(times[i]);
         if (time.length < 16) continue;
         const point: HourlyPoint = {
