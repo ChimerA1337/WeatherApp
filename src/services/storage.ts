@@ -4,6 +4,7 @@ import { AppSettings, DEFAULT_SETTINGS, GeoResult, WeatherForecast } from "../mo
 const CACHE_PREFIX = "weatherapp:cache:";
 const FAVORITES_KEY = "weatherapp:favorites";
 const SETTINGS_KEY = "weatherapp:settings";
+const LAST_PLACE_KEY = "weatherapp:lastPlace";
 
 export function cacheKeyFor(latitude: number, longitude: number): string {
   return `${CACHE_PREFIX}${latitude.toFixed(4)},${longitude.toFixed(4)}`;
@@ -21,6 +22,23 @@ export async function loadCachedForecast(key: string): Promise<WeatherForecast |
   try {
     const raw = await AsyncStorage.getItem(key);
     return raw ? (JSON.parse(raw) as WeatherForecast) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveLastPlace(place: GeoResult): Promise<void> {
+  try {
+    await AsyncStorage.setItem(LAST_PLACE_KEY, JSON.stringify(place));
+  } catch {
+    // Best-effort persistence.
+  }
+}
+
+export async function loadLastPlace(): Promise<GeoResult | null> {
+  try {
+    const raw = await AsyncStorage.getItem(LAST_PLACE_KEY);
+    return raw ? (JSON.parse(raw) as GeoResult) : null;
   } catch {
     return null;
   }

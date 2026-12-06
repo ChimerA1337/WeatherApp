@@ -3,8 +3,6 @@ import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../../src/theme";
 
-type IconName = React.ComponentProps<typeof Ionicons>["name"];
-
 export default function TabsLayout() {
   return (
     <Tabs
@@ -33,9 +31,7 @@ export default function TabsLayout() {
         name="settings"
         options={{
           title: "Settings",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name={"settings" as IconName} color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <Ionicons name="settings" color={color} size={size} />,
         }}
       />
     </Tabs>

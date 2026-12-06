@@ -24,9 +24,11 @@ import {
   cacheKeyFor,
   loadCachedForecast,
   loadFavorites,
+  loadLastPlace,
   loadSettings,
   saveCachedForecast,
   saveFavorites,
+  saveLastPlace,
   saveSettings,
 } from "../services/storage";
 import { ApiError } from "../services/http";
@@ -72,17 +74,25 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     loadSettings().then(setSettings);
     loadFavorites().then(setFavorites);
+    void (async () => {
+      const last = await loadLastPlace();
+      if (!last) return;
+      const cached = await loadCachedForecast(cacheKeyFor(last.latitude, last.longitude));
+      if (!cached) return;
+      lastQueryRef.current = { latitude: last.latitude, longitude: last.longitude, name: last.displayName };
+      setLastPlace(last);
+      dispatch({ type: "search/success", requestId: 0, forecast: cached });
+    })();
   }, []);
 
-  const loadForecastFor = useCallback(async (place: GeoResult) => {
-    const requestId = ++requestIdRef.current;
-    dispatch({ type: "search/start", query: place.displayName, requestId });
+  const loadForecastFor = useCallback(async (place: GeoResult, requestId: number) => {
     try {
       if (!(await isOnline())) {
         throw new ApiError("network", "No internet connection. Showing the last saved forecast, if any.");
       }
       const forecast: WeatherForecast = await fetchForecast(place.latitude, place.longitude, place.displayName);
       await saveCachedForecast(cacheKeyFor(place.latitude, place.longitude), forecast);
+      await saveLastPlace(place);
       lastQueryRef.current = { latitude: place.latitude, longitude: place.longitude, name: place.displayName };
       setLastPlace(place);
       dispatch({ type: "search/success", requestId, forecast });
@@ -94,8 +104,16 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
 
   const search = useCallback(
     async (place: string) => {
-      const results = await searchPlaces(place);
-      await loadForecastFor(results[0]);
+      const requestId = ++requestIdRef.current;
+      dispatch({ type: "search/start", query: place, requestId });
+      try {
+        const results = await searchPlaces(place);
+        await loadForecastFor(results[0], requestId);
+      } catch (error) {
+        const last = lastQueryRef.current;
+        const cached = last ? await loadCachedForecast(cacheKeyFor(last.latitude, last.longitude)) : null;
+        dispatch({ type: "search/failure", requestId, error: toAppError(error), cached });
+      }
     },
     [loadForecastFor],
   );
@@ -117,23 +135,26 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
       const latitude = Number(latInput.trim());
       const longitude = Number(lonInput.trim());
       const displayName = `${latitude.toFixed(3)}, ${longitude.toFixed(3)}`;
-      await loadForecastFor({
+      const place: GeoResult = {
         placeId: `${latitude.toFixed(4)},${longitude.toFixed(4)}`,
         name: displayName,
         country: "",
         latitude,
         longitude,
         displayName,
-      });
+      };
+      const requestId = ++requestIdRef.current;
+      dispatch({ type: "search/start", query: displayName, requestId });
+      await loadForecastFor(place, requestId);
     },
     [loadForecastFor],
   );
 
   const refresh = useCallback(async () => {
-    const last = lastQueryRef.current;
-    if (last && lastPlace) {
-      await loadForecastFor(lastPlace);
-    }
+    if (!lastPlace) return;
+    const requestId = ++requestIdRef.current;
+    dispatch({ type: "search/start", query: lastPlace.displayName, requestId });
+    await loadForecastFor(lastPlace, requestId);
   }, [loadForecastFor, lastPlace]);
 
   useEffect(() => {
