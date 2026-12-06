@@ -11,7 +11,7 @@ export function WeatherIcon({ code, size = 28 }: WeatherIconProps) {
   const condition = describeWeatherCode(code);
   return (
     <Text
-      style={[styles.icon, { fontSize: size }]}
+      style={{ fontSize: size, lineHeight: Math.round(size * 1.35), textAlign: "center" }}
       accessibilityLabel={condition.label}
       accessibilityRole="image"
     >
@@ -19,9 +19,3 @@ export function WeatherIcon({ code, size = 28 }: WeatherIconProps) {
     </Text>
   );
 }
-
-const styles = StyleSheet.create({
-  icon: {
-    lineHeight: 40,
-  },
-});

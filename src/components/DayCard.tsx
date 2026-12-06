@@ -21,12 +21,14 @@ export function DayCard({ day, unit, onPress }: DayCardProps) {
       accessibilityRole="button"
       accessibilityLabel={`${dayLabel(day.date)}: ${condition.label}, ${formatTemperature(day.tempMin, unit)} to ${formatTemperature(day.tempMax, unit)}`}
     >
-      <Text style={styles.day}>{dayLabel(day.date)}</Text>
+      <Text style={styles.day} numberOfLines={1}>
+        {dayLabel(day.date)}
+      </Text>
       <WeatherIcon code={day.weatherCode} size={24} />
       <Text style={styles.condition} numberOfLines={1}>
         {condition.label}
       </Text>
-      <Text style={styles.precip}>💧 {day.precipitationProbabilityMax}%</Text>
+      <Text style={styles.precip}>💧{day.precipitationProbabilityMax}%</Text>
       <View style={styles.temps}>
         <Text style={styles.tempMin}>{formatTemperature(day.tempMin, unit)}</Text>
         <Text style={styles.tempMax}>{formatTemperature(day.tempMax, unit)}</Text>
@@ -55,12 +57,12 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   condition: {
-    width: 96,
+    width: 84,
     color: colors.textMuted,
-    fontSize: 12,
+    fontSize: 11,
   },
   precip: {
-    width: 64,
+    width: 52,
     color: colors.textMuted,
     fontSize: 12,
     textAlign: "right",
@@ -68,7 +70,7 @@ const styles = StyleSheet.create({
   temps: {
     flexDirection: "row",
     gap: spacing.sm,
-    width: 96,
+    width: 88,
     justifyContent: "flex-end",
   },
   tempMin: {

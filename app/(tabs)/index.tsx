@@ -10,6 +10,8 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
 import { useWeather } from "../../src/state/WeatherStore";
 import { DayCard } from "../../src/components/DayCard";
 import { ErrorBanner, ErrorView, LoadingView } from "../../src/components/StatusViews";
@@ -24,6 +26,7 @@ export default function SearchScreen() {
     useWeather();
   const { width } = useWindowDimensions();
   const isLandscape = width > 500;
+  const insets = useSafeAreaInsets();
 
   const [place, setPlace] = useState("");
   const [mode, setMode] = useState<"place" | "coords">("place");
@@ -50,8 +53,8 @@ export default function SearchScreen() {
   const today = forecast?.days[0];
   const condition = forecast ? describeWeatherCode(forecast.current.weatherCode) : null;
 
-  const header = (
-    <View>
+  const topBar = (
+    <View style={[styles.topBar, { paddingTop: insets.top + spacing.sm }]}>
       <View style={styles.searchRow}>
         <View style={styles.segmented}>
           <Pressable
@@ -113,7 +116,11 @@ export default function SearchScreen() {
           {coordError ? <Text style={styles.coordError}>{coordError}</Text> : null}
         </View>
       )}
+    </View>
+  );
 
+  const header = (
+    <View>
       {error ? <ErrorBanner message={error.message} /> : null}
 
       {forecast && condition ? (
@@ -141,7 +148,11 @@ export default function SearchScreen() {
               accessibilityRole="button"
               accessibilityLabel={isFavorite(lastPlace.placeId) ? "Remove from favorites" : "Add to favorites"}
             >
-              <Text style={styles.favIcon}>{isFavorite(lastPlace.placeId) ? "❤️" : "🤍"}</Text>
+              <Ionicons
+                name={isFavorite(lastPlace.placeId) ? "heart" : "heart-outline"}
+                size={26}
+                color={isFavorite(lastPlace.placeId) ? "#ff6b8a" : colors.textMuted}
+              />
             </Pressable>
           ) : null}
         </View>
@@ -171,6 +182,7 @@ export default function SearchScreen() {
 
   return (
     <View style={styles.container}>
+      {topBar}
       <FlatList
         data={forecast?.days ?? []}
         keyExtractor={(day) => day.date}
@@ -205,6 +217,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  topBar: {
+    backgroundColor: colors.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.sm,
   },
   listContent: {
     padding: spacing.md,
@@ -347,8 +366,6 @@ const styles = StyleSheet.create({
   favButton: {
     padding: spacing.xs,
     marginLeft: spacing.sm,
-  },
-  favIcon: {
-    fontSize: 24,
+    backgroundColor: "transparent",
   },
 });
