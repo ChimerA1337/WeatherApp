@@ -55,8 +55,8 @@ export default function SettingsScreen() {
       </View>
 
       <Text style={styles.note}>
-        Data source: open-meteo.com · Places: geocode.maps.co · The last forecast is cached locally and shown when
-        you are offline.
+        Data source: open-meteo.com · Places: nominatim.openstreetmap.org · The last forecast is cached locally and
+        shown when you are offline.
       </Text>
     </ScrollView>
   );

@@ -12,13 +12,17 @@ export class ApiError extends Error {
   }
 }
 
-export async function fetchJson(url: string, timeoutMs = 10000): Promise<unknown> {
+export async function fetchJson(
+  url: string,
+  timeoutMs = 10000,
+  extraHeaders: Record<string, string> = {},
+): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, {
       signal: controller.signal,
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", ...extraHeaders },
     });
     if (!response.ok) {
       throw new ApiError(
