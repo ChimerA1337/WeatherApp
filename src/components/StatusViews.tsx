@@ -25,9 +25,10 @@ export function ErrorView({ message, onRetry }: { message: string; onRetry?: () 
   );
 }
 
-export function EmptyView({ message }: { message: string }) {
+export function EmptyView({ message, icon = "🌤️" }: { message: string; icon?: string }) {
   return (
     <View style={styles.center}>
+      <Text style={styles.emoji}>{icon}</Text>
       <Text style={styles.muted}>{message}</Text>
     </View>
   );

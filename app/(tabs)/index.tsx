@@ -14,9 +14,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useWeather } from "../../src/state/WeatherStore";
 import { DayCard } from "../../src/components/DayCard";
-import { ErrorBanner, ErrorView, LoadingView } from "../../src/components/StatusViews";
+import { EmptyView, ErrorBanner, ErrorView, LoadingView } from "../../src/components/StatusViews";
 import { WeatherIcon } from "../../src/components/WeatherIcon";
-import { colors, radius, spacing } from "../../src/theme";
+import { colors, radius, shadow, spacing, typography } from "../../src/theme";
 import { formatHour, formatTemperature, isValidLatitude, isValidLongitude } from "../../src/utils/format";
 import { describeWeatherCode } from "../../src/utils/weatherCode";
 
@@ -55,7 +55,8 @@ export default function SearchScreen() {
 
   const topBar = (
     <View style={[styles.topBar, { paddingTop: insets.top + spacing.sm }]}>
-      <View style={styles.searchRow}>
+      <View style={styles.titleRow}>
+        <Text style={[styles.appTitle, typography.appTitle]}>Weather</Text>
         <View style={styles.segmented}>
           <Pressable
             style={[styles.segment, mode === "place" && styles.segmentActive]}
@@ -124,7 +125,7 @@ export default function SearchScreen() {
       {error ? <ErrorBanner message={error.message} /> : null}
 
       {forecast && condition ? (
-        <View style={[styles.currentCard, isLandscape && styles.currentCardLandscape]}>
+        <View style={[styles.currentCard, shadow, isLandscape && styles.currentCardLandscape]}>
           <View style={styles.currentMain}>
             <Text style={styles.placeName} numberOfLines={1}>
               {forecast.placeName}
@@ -200,9 +201,10 @@ export default function SearchScreen() {
           ) : error && !forecast ? (
             <ErrorView message={error.message} onRetry={() => void refresh()} />
           ) : (
-            <Text style={styles.hint}>
-              Search for a city or enter coordinates to see the current weather and a 7-day forecast.
-            </Text>
+            <EmptyView
+              icon="🔭"
+              message="Search for a city or enter coordinates to see the current weather and a 7-day forecast."
+            />
           )
         }
         contentContainerStyle={styles.listContent}
@@ -224,6 +226,15 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
     paddingHorizontal: spacing.md,
     paddingBottom: spacing.sm,
+  },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: spacing.sm,
+  },
+  appTitle: {
+    color: colors.text,
   },
   listContent: {
     padding: spacing.md,
@@ -289,7 +300,7 @@ const styles = StyleSheet.create({
   currentCard: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceAlt,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.card,
